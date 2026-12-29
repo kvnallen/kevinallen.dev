@@ -1,7 +1,14 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Kevin Allen: opção A</title>
-<meta name="claude:search" content="Proposta de site para consultor de software, opção A. Página branca com uma frase grande em que cada serviço pode ser escolhido e mostra um exemplo num painel azul.">
+<title>Kevin Allen: automação com IA, software e arquitetura</title>
+<meta name="description" content="Kevin Allen ajuda empresas a automatizar processos com IA, desenvolver software e rever a arquitetura de sistemas. Atendimento remoto, de Caruaru/PE.">
+<link rel="canonical" href="https://kevinallen.dev/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://kevinallen.dev/"><meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Kevin Allen: automação com IA, software e arquitetura">
+<meta property="og:description" content="Ajudo empresas a automatizar com IA, desenvolver software e rever a arquitetura.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231c3fd6'/%3E%3Cpath d='M10 7v18M22 7L11 17M15 14l8 11' stroke='%23fff' stroke-width='3.5' fill='none'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face{font-family:Figtree;src:url(fonts/figtree.woff2) format("woff2");font-weight:300 900;font-display:swap}
 :root{color-scheme:light;--ink:#121316;--mute:#5b5f69;--blue:#1c3fd6;--pale:#eef1fb}
@@ -36,7 +43,7 @@ h1 button:focus-visible{outline:3px solid var(--blue);outline-offset:4px;border-
 .tr span:nth-child(2){height:18px;position:relative}.tr u{position:absolute;inset-block:0;background:var(--blue);border-radius:3px}
 .tr span:last-child{text-align:right;font-variant-numeric:tabular-nums}
 .sheet h3{font-size:18px;letter-spacing:0;margin-bottom:12px}
-.arch{display:grid;grid-template-columns:1fr 1fr;gap:28px}.arch svg{width:100%;height:auto;display:block}
+.plan{grid-template-columns:72px minmax(0,1fr) minmax(0,1fr)}
 .sheet[data-in]{animation:in .3s ease-out}@keyframes in{from{opacity:0;transform:translateY(8px)}}
 section.s{padding-block:clamp(64px,9vw,128px)}
 .two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:20px clamp(32px,6vw,96px)}
@@ -56,8 +63,8 @@ section.s{padding-block:clamp(64px,9vw,128px)}
 .end :focus-visible{outline-color:#fff}.links{display:flex;flex-wrap:wrap;gap:8px 32px;margin-top:32px}.links a{padding-block:8px}
 footer{padding-block:36px;font-size:15px;color:var(--mute)}footer .w{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 40px}
 @media(max-width:800px){.demo .w,.two,.jobs li{grid-template-columns:minmax(0,1fr)}.demo .w{min-height:0}
-.row{grid-template-columns:minmax(0,1fr)}.tr{grid-template-columns:104px minmax(0,1fr) 52px}.arch{gap:16px}.lead{margin-top:28px}}
-@media(max-width:480px){.arch{grid-template-columns:minmax(0,1fr)}nav a:not(:last-child){display:none}}
+.row,.plan{grid-template-columns:minmax(0,1fr)}.tr{grid-template-columns:104px minmax(0,1fr) 52px}.lead{margin-top:28px}}
+@media(max-width:480px){nav a:not(:last-child){display:none}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style></head><body>
 <header><div class="w"><a class="name" href="#topo">Kevin Allen</a><nav aria-label="Principal"><a href="#servicos">Serviços</a><a href="#experiencia">Experiência</a><a href="#contato">Contato</a></nav></div></header>
@@ -66,7 +73,7 @@ footer{padding-block:36px;font-size:15px;color:var(--mute)}footer .w{display:fle
 <h1>Ajudo empresas a <button aria-pressed="true" aria-controls="ex" data-k="ia">automatizar com IA,</button> <button aria-pressed="false" aria-controls="ex" data-k="sw">desenvolver software</button> <button aria-pressed="false" aria-controls="ex" data-k="arq">e rever a arquitetura.</button></h1>
 <div class="lead"><p>Sou Kevin Allen, engenheiro de software e Engineering Manager. Atendo remotamente, de Caruaru, Pernambuco.</p><a class="btn" href="mailto:contato@kevinallen.dev?subject=Projeto%20ou%20consultoria">Falar sobre um projeto</a></div>
 </section>
-<section class="demo" aria-label="Exemplo do serviço escolhido"><div class="w" id="ex" aria-live="polite"></div></section>
+<section class="demo" aria-label="Exemplo do serviço escolhido"><div class="w" id="ex" aria-live="polite"><div><h2>O agente resolve o repetitivo. O resto chega a uma pessoa.</h2><p>Cada decisão fica registrada com o motivo.</p><small>Exemplo com dados fictícios. Para ver outro, escolha outra parte da frase acima.</small></div><div class="sheet"><div class="row"><b>“Preciso da segunda via do boleto”</b><span class="">Agente resolve</span><i>Pedido padrão, dados conferidos</i></div><div class="row"><b>“Qual o prazo da minha entrega?”</b><span class="">Agente resolve</span><i>Consulta ao ERP</i></div><div class="row"><b>“Fui cobrado duas vezes”</b><span class="person">Vai para uma pessoa</span><i>Envolve reembolso, exige análise</i></div></div></div></section>
 <div id="servicos">
 <section class="s"><div class="w">
 <div class="two svc"><h2>Automação de processos com IA</h2><p>Agentes e fluxos de atendimento que resolvem o repetitivo e passam para uma pessoa só o que exige julgamento. Integro ao seu CRM, ERP ou helpdesk, com regras de escalonamento e registro de cada decisão do agente.</p></div>
@@ -86,16 +93,14 @@ footer{padding-block:36px;font-size:15px;color:var(--mute)}footer .w{display:fle
 </main>
 <footer><div class="w"><span>K A Lima Ferreira Ltda, CNPJ 49.555.728/0001-79</span><span>Rua Carmopolis, 227, Nova Caruaru, Caruaru/PE, 55014-664</span></div></footer>
 <script>{
-const box=(x,y,w,t,c='#e6eaf8',f='#121316')=>`<rect x="${x}" y="${y}" width="${w}" height="40" rx="6" fill="${c}"/><text x="${x+w/2}" y="${y+26}" text-anchor="middle" font-size="16" font-weight="600" fill="${f}">${t}</text>`;
-const ln=(d)=>`<path d="${d}" fill="none" stroke="#121316" stroke-width="2"/>`;
 const ex={
 ia:['O agente resolve o repetitivo. O resto chega a uma pessoa.','Cada decisão fica registrada com o motivo.',
  [['“Preciso da segunda via do boleto”','Agente resolve','Pedido padrão, dados conferidos'],['“Qual o prazo da minha entrega?”','Agente resolve','Consulta ao ERP'],['“Fui cobrado duas vezes”','Vai para uma pessoa','Envolve reembolso, exige análise']].map(r=>`<div class="row"><b>${r[0]}</b><span class="${r[1][0]=='V'?'person':''}">${r[1]}</span><i>${r[2]}</i></div>`).join('')],
 sw:['Você enxerga onde o tempo de cada pedido é gasto.','Observabilidade entra no primeiro dia, junto com o contrato da API e os testes.',
  '<h3>Criar pedido: 120 ms</h3>'+[['API',0,120],['Validação',5,15],['Banco',22,60],['Fila de eventos',84,30]].map(r=>`<div class="tr"><span>${r[0]}</span><span><u style="left:${r[1]/1.2}%;width:${r[2]/1.2}%"></u></span><span>${r[2]} ms</span></div>`).join('')],
-arq:['Primeiro encontro o que derruba tudo se parar.','Depois proponho a mudança em etapas, com o custo de cada troca.',
- `<div class="arch"><div><h3>Hoje: um banco só</h3><svg viewBox="0 0 260 200" role="img" aria-label="Dois serviços dependem de um único banco">${ln('M60 45V95M200 45V95M60 95H200M130 95V145')}${box(10,10,100,'Pedidos')}${box(150,10,100,'Estoque')}${box(70,145,120,'Banco','#b3340f','#fff')}</svg></div><div><h3>Depois: bancos separados</h3><svg viewBox="0 0 260 200" role="img" aria-label="Cada serviço tem seu banco e os dois se comunicam por eventos">${ln('M60 45V145M200 45V145M60 97H200')}${box(10,10,100,'Pedidos')}${box(150,10,100,'Estoque')}${box(82,77,96,'Eventos','#1c3fd6','#fff')}${box(10,145,100,'Banco')}${box(150,145,100,'Banco')}</svg></div></div>`]};
+arq:['Você sabe o que mudar primeiro, e por quê.','O plano vem em etapas, para a operação não parar durante a mudança.',
+ '<h3>Plano para uma loja que para quando o estoque falha</h3>'+[['Separar pedidos de estoque','A loja continua vendendo se o estoque parar'],['Criar uma cópia do banco de dados','Uma falha no banco deixa de tirar tudo do ar'],['Testar a recuperação','O time sabe o que fazer antes do problema']].map((r,i)=>`<div class="row plan"><span>Etapa ${i+1}</span><b>${r[0]}</b><i>${r[1]}</i></div>`).join('')]};
 const el=document.getElementById('ex'),bs=[...document.querySelectorAll('h1 button')];
 const show=k=>{const e=ex[k];el.innerHTML=`<div><h2>${e[0]}</h2><p>${e[1]}</p><small>Exemplo com dados fictícios. Para ver outro, escolha outra parte da frase acima.</small></div><div class="sheet" data-in>${e[2]}</div>`;bs.forEach(b=>b.setAttribute('aria-pressed',b.dataset.k==k))};
-bs.forEach(b=>b.addEventListener('click',()=>show(b.dataset.k)));show('ia');
+bs.forEach(b=>b.addEventListener('click',()=>show(b.dataset.k)));
 }</script></body></html>
