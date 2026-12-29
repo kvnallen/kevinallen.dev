@@ -1,0 +1,13 @@
+{
+  "$schema": "https://unpkg.com/wrangler/config-schema.json",
+  // Mesmo Worker que já atende kevinallen.dev e www.kevinallen.dev
+  "name": "kalimaferreira",
+  "compatibility_date": "2026-01-01",
+  "workers_dev": true,
+  "preview_urls": true,
+  "assets": { "directory": "./public" },
+  "routes": [
+    { "pattern": "kevinallen.dev", "custom_domain": true },
+    { "pattern": "www.kevinallen.dev", "custom_domain": true }
+  ]
+}
