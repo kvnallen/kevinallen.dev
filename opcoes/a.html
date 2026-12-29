@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kevin Allen: opção A</title>
+<meta name="claude:search" content="Proposta de site para consultor de software, opção A. Página branca com uma frase grande em que cada serviço pode ser escolhido e mostra um exemplo num painel azul.">
+<style>
+@font-face{font-family:Figtree;src:url(fonts/figtree.woff2) format("woff2");font-weight:300 900;font-display:swap}
+:root{color-scheme:light;--ink:#121316;--mute:#5b5f69;--blue:#1c3fd6;--pale:#eef1fb}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit;text-underline-offset:.2em}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:4px}
+.w{max-width:1240px;margin:auto;padding-inline:clamp(20px,4vw,48px)}
+h1,h2,h3,p,ul,dl,dd{margin:0;padding:0}
+h2,h3{font-weight:560;letter-spacing:-.015em;line-height:1.1;text-wrap:balance}
+header .w{display:flex;justify-content:space-between;align-items:center;gap:20px;min-height:76px}
+header a{text-decoration:none;padding-block:12px}header a:hover{text-decoration:underline}
+.name{font-weight:650}nav{display:flex;gap:clamp(14px,2.4vw,32px);font-size:16px}
+.open{padding-block:clamp(36px,7vh,84px) clamp(36px,6vh,64px)}
+h1{font-size:clamp(35px,6.3vw,84px);font-weight:560;letter-spacing:-.025em;line-height:1.1}
+h1 button{all:unset;display:block;cursor:pointer;color:#858993;transition:color .2s}
+h1 button:hover{color:#4b4f59}h1 button[aria-pressed=true]{color:var(--blue)}
+h1 button:focus-visible{outline:3px solid var(--blue);outline-offset:4px;border-radius:6px}
+.lead{display:flex;flex-wrap:wrap;gap:24px 48px;align-items:center;margin-top:36px}
+.lead p{max-width:52ch;font-size:19px;color:var(--mute)}
+.btn{display:inline-block;background:var(--ink);color:#fff;text-decoration:none;font-weight:600;padding:14px 22px;border-radius:8px}
+.btn:hover{background:var(--blue)}
+.demo{background:var(--blue);color:#fff;padding-block:clamp(36px,5vw,72px)}
+.demo .w{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:32px clamp(32px,5vw,80px);align-items:center;min-height:400px}
+.demo h2{font-size:clamp(26px,2.8vw,38px)}.demo p{margin-top:14px;color:#dfe5ff}
+.demo small{display:block;margin-top:18px;font-size:14px;color:#dfe5ff}
+.sheet{background:#fff;color:var(--ink);border-radius:12px;padding:clamp(18px,2.6vw,34px)}
+.row{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,3fr) minmax(0,5fr);gap:4px 20px;padding-block:15px;font-size:16px}
+.row+.row{border-top:1px solid #e2e5ee}.row b{font-weight:600}.row i{font-style:normal;color:var(--mute)}
+.person{color:#b3340f}
+.tr{display:grid;grid-template-columns:150px minmax(0,1fr) 58px;gap:12px;align-items:center;padding-block:7px;font-size:15px}
+.tr span:nth-child(2){height:18px;position:relative}.tr u{position:absolute;inset-block:0;background:var(--blue);border-radius:3px}
+.tr span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.sheet h3{font-size:18px;letter-spacing:0;margin-bottom:12px}
+.arch{display:grid;grid-template-columns:1fr 1fr;gap:28px}.arch svg{width:100%;height:auto;display:block}
+.sheet[data-in]{animation:in .3s ease-out}@keyframes in{from{opacity:0;transform:translateY(8px)}}
+section.s{padding-block:clamp(64px,9vw,128px)}
+.two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:20px clamp(32px,6vw,96px)}
+.svc+.svc{margin-top:clamp(56px,7vw,100px)}
+.svc h2{font-size:clamp(28px,3.4vw,46px)}.svc p{font-size:clamp(18px,1.6vw,22px);line-height:1.5;max-width:56ch}
+.pale{background:var(--pale)}
+.big{font-size:clamp(30px,4.6vw,62px)}
+.jobs{list-style:none;margin-top:clamp(36px,5vw,64px)}
+.jobs li{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:2px clamp(32px,6vw,96px);padding-block:14px}
+.jobs b{font-weight:600;font-size:21px}.jobs span{color:var(--mute)}
+.jobs div p{max-width:52ch;color:var(--mute)}
+.stack{font-size:clamp(25px,3.3vw,44px);line-height:1.28;letter-spacing:-.015em;font-weight:500;max-width:26em;margin-top:24px}
+.edu{padding-bottom:clamp(64px,9vw,128px)}.edu h2{font-size:24px;margin-bottom:12px}
+.end{background:var(--blue);color:#fff;padding-block:clamp(72px,10vw,140px)}
+.end p{max-width:52ch;font-size:19px;margin:20px 0 44px;color:#dfe5ff}
+.mail{font-size:clamp(25px,5.6vw,76px);font-weight:560;letter-spacing:-.025em;line-height:1.15;text-decoration-thickness:.05em}
+.end :focus-visible{outline-color:#fff}.links{display:flex;flex-wrap:wrap;gap:8px 32px;margin-top:32px}.links a{padding-block:8px}
+footer{padding-block:36px;font-size:15px;color:var(--mute)}footer .w{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 40px}
+@media(max-width:800px){.demo .w,.two,.jobs li{grid-template-columns:minmax(0,1fr)}.demo .w{min-height:0}
+.row{grid-template-columns:minmax(0,1fr)}.tr{grid-template-columns:104px minmax(0,1fr) 52px}.arch{gap:16px}.lead{margin-top:28px}}
+@media(max-width:480px){.arch{grid-template-columns:minmax(0,1fr)}nav a:not(:last-child){display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style></head><body>
+<header><div class="w"><a class="name" href="#topo">Kevin Allen</a><nav aria-label="Principal"><a href="#servicos">Serviços</a><a href="#experiencia">Experiência</a><a href="#contato">Contato</a></nav></div></header>
+<main id="topo">
+<section class="w open">
+<h1>Ajudo empresas a <button aria-pressed="true" aria-controls="ex" data-k="ia">automatizar com IA,</button> <button aria-pressed="false" aria-controls="ex" data-k="sw">desenvolver software</button> <button aria-pressed="false" aria-controls="ex" data-k="arq">e rever a arquitetura.</button></h1>
+<div class="lead"><p>Sou Kevin Allen, engenheiro de software e Engineering Manager. Atendo remotamente, de Caruaru, Pernambuco.</p><a class="btn" href="mailto:contato@kevinallen.dev?subject=Projeto%20ou%20consultoria">Falar sobre um projeto</a></div>
+</section>
+<section class="demo" aria-label="Exemplo do serviço escolhido"><div class="w" id="ex" aria-live="polite"></div></section>
+<div id="servicos">
+<section class="s"><div class="w">
+<div class="two svc"><h2>Automação de processos com IA</h2><p>Agentes e fluxos de atendimento que resolvem o repetitivo e passam para uma pessoa só o que exige julgamento. Integro ao seu CRM, ERP ou helpdesk, com regras de escalonamento e registro de cada decisão do agente.</p></div>
+<div class="two svc"><h2>Desenvolvimento de software</h2><p>Sistemas web, APIs e backends escaláveis, com contratos de API documentados, observabilidade desde o primeiro dia e testes no pipeline.</p></div>
+<div class="two svc"><h2>Consultoria em arquitetura distribuída</h2><p>Reviso pontos únicos de falha, gargalos, consistência e particionamento, com as trocas explícitas. Entrego um plano de migração em etapas que o time consegue executar.</p></div>
+</div></section></div>
+<section class="s pale" id="experiencia"><div class="w">
+<h2 class="big">Mais de 10 anos construindo sistemas distribuídos</h2>
+<ul class="jobs">
+<li><div><b>Mercado Livre</b><br><span>abril de 2022 até hoje</span></div><div>Engineering Manager desde maio de 2025<p>Lidero times de engenharia em uma das maiores empresas de tecnologia da América Latina. Antes, fui Team Lead (2024 a 2025) e Software Engineer (2022 a 2024).</p></div></li>
+<li><b>FADIMAB</b><span>2016 a 2022</span></li><li><b>ITEP</b><span>2015 a 2016</span></li><li><b>Stefanini Brasil</b><span>2013 a 2015</span></li></ul>
+</div></section>
+<section class="s"><div class="w"><h2>Com o que trabalho</h2><p class="stack">Go, Java e .NET. Kafka, Kubernetes, AWS e Azure. Microsserviços, arquitetura orientada a eventos, observabilidade e SRE.</p></div></section>
+<section class="w two edu"><div><h2>Formação</h2><p>Bacharel em Sistemas de Informação, FAFICA (2010 a 2014)<br>CESAR School (2013 a 2014)</p></div><div><h2>Idiomas</h2><p>Português nativo, espanhol avançado e inglês conversacional</p></div></section>
+<section class="end" id="contato"><div class="w"><h2 class="big">Conte o que você precisa resolver</h2><p>Pode ser um projeto, uma revisão de arquitetura ou uma conversa sobre liderança técnica.</p>
+<a class="mail" href="mailto:contato@kevinallen.dev">contato@kevinallen.dev</a><div class="links"><a href="tel:+5581999990836">+55 81 99999-0836</a><a href="https://linkedin.com/in/kvnallen">LinkedIn</a><a href="https://github.com/kvnallen">GitHub</a></div></div></section>
+</main>
+<footer><div class="w"><span>K A Lima Ferreira Ltda, CNPJ 49.555.728/0001-79</span><span>Rua Carmopolis, 227, Nova Caruaru, Caruaru/PE, 55014-664</span></div></footer>
+<script>{
+const box=(x,y,w,t,c='#e6eaf8',f='#121316')=>`<rect x="${x}" y="${y}" width="${w}" height="40" rx="6" fill="${c}"/><text x="${x+w/2}" y="${y+26}" text-anchor="middle" font-size="16" font-weight="600" fill="${f}">${t}</text>`;
+const ln=(d)=>`<path d="${d}" fill="none" stroke="#121316" stroke-width="2"/>`;
+const ex={
+ia:['O agente resolve o repetitivo. O resto chega a uma pessoa.','Cada decisão fica registrada com o motivo.',
+ [['“Preciso da segunda via do boleto”','Agente resolve','Pedido padrão, dados conferidos'],['“Qual o prazo da minha entrega?”','Agente resolve','Consulta ao ERP'],['“Fui cobrado duas vezes”','Vai para uma pessoa','Envolve reembolso, exige análise']].map(r=>`<div class="row"><b>${r[0]}</b><span class="${r[1][0]=='V'?'person':''}">${r[1]}</span><i>${r[2]}</i></div>`).join('')],
+sw:['Você enxerga onde o tempo de cada pedido é gasto.','Observabilidade entra no primeiro dia, junto com o contrato da API e os testes.',
+ '<h3>Criar pedido: 120 ms</h3>'+[['API',0,120],['Validação',5,15],['Banco',22,60],['Fila de eventos',84,30]].map(r=>`<div class="tr"><span>${r[0]}</span><span><u style="left:${r[1]/1.2}%;width:${r[2]/1.2}%"></u></span><span>${r[2]} ms</span></div>`).join('')],
+arq:['Primeiro encontro o que derruba tudo se parar.','Depois proponho a mudança em etapas, com o custo de cada troca.',
+ `<div class="arch"><div><h3>Hoje: um banco só</h3><svg viewBox="0 0 260 200" role="img" aria-label="Dois serviços dependem de um único banco">${ln('M60 45V95M200 45V95M60 95H200M130 95V145')}${box(10,10,100,'Pedidos')}${box(150,10,100,'Estoque')}${box(70,145,120,'Banco','#b3340f','#fff')}</svg></div><div><h3>Depois: bancos separados</h3><svg viewBox="0 0 260 200" role="img" aria-label="Cada serviço tem seu banco e os dois se comunicam por eventos">${ln('M60 45V145M200 45V145M60 97H200')}${box(10,10,100,'Pedidos')}${box(150,10,100,'Estoque')}${box(82,77,96,'Eventos','#1c3fd6','#fff')}${box(10,145,100,'Banco')}${box(150,145,100,'Banco')}</svg></div></div>`]};
+const el=document.getElementById('ex'),bs=[...document.querySelectorAll('h1 button')];
+const show=k=>{const e=ex[k];el.innerHTML=`<div><h2>${e[0]}</h2><p>${e[1]}</p><small>Exemplo com dados fictícios. Para ver outro, escolha outra parte da frase acima.</small></div><div class="sheet" data-in>${e[2]}</div>`;bs.forEach(b=>b.setAttribute('aria-pressed',b.dataset.k==k))};
+bs.forEach(b=>b.addEventListener('click',()=>show(b.dataset.k)));show('ia');
+}</script></body></html>
