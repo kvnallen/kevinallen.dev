@@ -51,10 +51,20 @@ section.s{padding-block:clamp(64px,9vw,128px)}
 .svc h2{font-size:clamp(28px,3.4vw,46px)}.svc p{font-size:clamp(18px,1.6vw,22px);line-height:1.5;max-width:56ch}
 .pale{background:var(--pale)}
 .big{font-size:clamp(30px,4.6vw,62px)}
-.jobs{list-style:none;margin-top:clamp(36px,5vw,64px)}
-.jobs li{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:2px clamp(32px,6vw,96px);padding-block:18px}
-.jobs b{font-weight:600;font-size:21px}.jobs span{color:var(--mute)}
-.jobs div p{max-width:52ch;color:var(--mute)}
+.facts{display:flex;flex-wrap:wrap;gap:24px clamp(36px,7vw,104px);margin-top:36px}.facts div{display:flex;flex-direction:column-reverse}
+.facts dd{font-size:clamp(25px,2.6vw,34px);font-weight:560;letter-spacing:-.015em;line-height:1.2}.facts dt{color:var(--mute)}
+.tl{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,6vw,96px);margin-top:clamp(56px,7vw,96px)}
+.tl aside{display:none;position:sticky;top:20vh;align-self:start}.js .tl aside{display:block}
+.yr{display:flex;height:1em;overflow:hidden;font-size:clamp(104px,14.5vw,196px);font-weight:600;letter-spacing:-.03em;line-height:1;color:var(--blue);font-variant-numeric:tabular-nums;margin-left:-.04em}
+.yr span{display:block;width:.585em;text-align:center;white-space:pre-line;transform:translateY(calc(var(--d)*-1em));transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.yc{font-size:21px;font-weight:600;margin-top:14px}
+.tl nav{gap:4px 18px;flex-wrap:wrap;margin-top:18px}.tl nav a{color:var(--mute);text-decoration:none;padding-block:10px;font-variant-numeric:tabular-nums}.tl nav a:hover{text-decoration:underline}
+.tl nav a[aria-current]{color:var(--blue);font-weight:650}
+.jobs{list-style:none;margin:0;padding:0}.jobs>li{scroll-margin-top:20vh;padding-bottom:clamp(60px,10vh,104px)}.jobs>li:last-child{padding-bottom:0}
+.jobs h3{font-size:clamp(25px,2.7vw,36px)}.jobs p{max-width:56ch;font-size:18px;margin-top:14px}.jobs .co{color:var(--mute);margin-top:8px}.co b{color:var(--ink);font-weight:600}
+.yi{display:block;font-size:52px;font-weight:600;letter-spacing:-.03em;line-height:1.1;color:var(--blue);margin-bottom:8px}.js .yi{display:none}
+details{margin-top:18px;max-width:600px}summary{cursor:pointer;font-weight:600;padding-block:11px;color:var(--blue)}summary:hover{text-decoration:underline;text-underline-offset:.2em}
+details ul{padding:2px 0 6px 20px}details li{padding-block:4px}
 .stack{font-size:clamp(25px,3.3vw,44px);line-height:1.28;letter-spacing:-.015em;font-weight:500;max-width:26em;margin-top:24px}
 .edu{padding-bottom:clamp(64px,9vw,128px)}.edu h2{font-size:24px;margin-bottom:12px}
 .end{background:var(--blue);color:#fff;padding-block:clamp(72px,10vw,140px)}
@@ -62,9 +72,9 @@ section.s{padding-block:clamp(64px,9vw,128px)}
 .mail{font-size:clamp(25px,5.6vw,76px);font-weight:560;letter-spacing:-.025em;line-height:1.15;text-decoration-thickness:.05em}
 .end :focus-visible{outline-color:#fff}.links{display:flex;flex-wrap:wrap;gap:8px 32px;margin-top:32px}.links a{padding-block:8px}
 footer{padding-block:36px;font-size:15px;color:var(--mute)}footer .w{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 40px}
-@media(max-width:800px){.demo .w,.two,.jobs li{grid-template-columns:minmax(0,1fr)}.demo .w{min-height:0}
+@media(max-width:800px){.demo .w,.two,.tl{grid-template-columns:minmax(0,1fr)}.demo .w{min-height:0}.js .tl aside{display:none}.js .yi{display:block}.jobs>li{scroll-margin-top:24px}
 .row,.plan{grid-template-columns:minmax(0,1fr)}.tr{grid-template-columns:104px minmax(0,1fr) 52px}.lead{margin-top:28px}}
-@media(max-width:480px){nav a:not(:last-child){display:none}}
+@media(max-width:480px){header nav a:not(:last-child){display:none}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style></head><body>
 <header><div class="w"><a class="name" href="#topo">Kevin Allen</a><nav aria-label="Principal"><a href="#servicos">Serviços</a><a href="#experiencia">Experiência</a><a href="#contato">Contato</a></nav></div></header>
@@ -81,13 +91,17 @@ footer{padding-block:36px;font-size:15px;color:var(--mute)}footer .w{display:fle
 <div class="two svc"><h2>Consultoria em arquitetura distribuída</h2><p>Reviso pontos únicos de falha, gargalos, consistência e particionamento, com as trocas explícitas. Entrego um plano de migração em etapas que o time consegue executar.</p></div>
 </div></section></div>
 <section class="s pale" id="experiencia"><div class="w">
-<h2 class="big">Mais de 13 anos construindo software</h2>
-<ul class="jobs">
-<li><div><b>Mercado Livre</b><br><span>julho de 2021 até hoje</span></div><div>Líder técnico desde janeiro de 2023<p>Lidero a direção técnica de plataformas de logística, com times de até 8 engenheiros. Reconstruí sistemas degradados em Go e reuni microsserviços fragmentados em um monólito modular, mais simples de operar. Entrei como engenheiro de software sênior.</p></div></li>
-<li><div><b>Ambev Tech</b><br><span>janeiro a julho de 2021</span></div><div>Engenheiro de software sênior<p>Serviços de processamento de dados e fluxos de negócio em ASP.NET Core, com Azure e Kubernetes.</p></div></li>
-<li><div><b>Pitang</b><br><span>agosto de 2020 a janeiro de 2021</span></div><div>Desenvolvedor de software<p>Serviços e integrações em ASP.NET Core, com Kafka e SQL Server.</p></div></li>
-<li><div><b>Instituto Gesleade</b><br><span>abril de 2017 a agosto de 2021</span></div><div>Desenvolvedor full stack Java, freelancer<p>Plataforma de gestão de documentos, com login único e geração automática de relatórios.</p></div></li>
-<li><div><b>Desenvolvedor e analista de sistemas</b><br><span>julho de 2013 a agosto de 2020, em Caruaru</span></div><div>Modernização de sistemas legados<p>Migrei sistemas de WebForms para ASP.NET Core, implantei testes automatizados e CI/CD e atuei como líder técnico e mentor.</p></div></li></ul>
+<h2 class="big">Dos sistemas legados à logística do Mercado Livre</h2>
+<dl class="facts"><div><dt>programando</dt><dd>13 anos</dd></div><div><dt>no Mercado Livre</dt><dd>5 anos</dd></div><div><dt>no maior time que liderei</dt><dd>8 engenheiros</dd></div></dl>
+<div class="tl"><aside><div class="yr" aria-hidden="true"></div><p class="yc" aria-hidden="true">Mercado Livre</p><nav aria-label="Ir para o ano"><a href="#ano-2023">2023</a><a href="#ano-2021">2021</a><a href="#ano-2020">2020</a><a href="#ano-2017">2017</a><a href="#ano-2013">2013</a></nav></aside>
+<ol class="jobs">
+<li id="ano-2023" data-y="2023" data-c="Mercado Livre"><span class="yi">2023</span><h3>Líder técnico</h3><p class="co"><b>Mercado Livre</b>, janeiro de 2023 até hoje</p><p>Cuido da direção técnica de plataformas de logística críticas para o negócio e já liderei até 8 engenheiros. Do desenho da arquitetura à entrega, continuo com a mão no código.</p><details><summary>O que mudou nos sistemas</summary><ul><li>Sistemas degradados, reconstruídos em Go, ficaram mais confiáveis e fáceis de acompanhar.</li><li>Microsserviços fragmentados viraram um monólito modular, mais simples de operar e evoluir.</li><li>O cálculo de custo por trecho de rota passou a cobrir cenários fiscais e de frete grátis.</li></ul></details></li>
+<li id="ano-2021" data-y="2021" data-c="Mercado Livre"><span class="yi">2021</span><h3>Engenheiro de software sênior</h3><p class="co"><b>Mercado Livre</b>, a partir de julho de 2021</p><p>Entrei para trabalhar na arquitetura de um sistema central em Go. Também apoiava os colegas nas revisões de código e na investigação de problemas em produção.</p><details><summary>Tecnologias que usei</summary><ul><li>Go, MySQL, filas, S3 e Docker.</li><li>Kibana, Datadog e New Relic para acompanhar a produção.</li></ul></details></li>
+<li data-y="2021" data-c="Ambev Tech"><span class="yi">2021</span><h3>Engenheiro de software sênior</h3><p class="co"><b>Ambev Tech</b>, janeiro a julho de 2021</p><p>Desenvolvi serviços de alto desempenho para processar dados e fluxos de negócio, alinhando as decisões com arquitetos e áreas envolvidas.</p><details><summary>Tecnologias que usei</summary><ul><li>ASP.NET Core, PostgreSQL e MongoDB.</li><li>Azure, Docker, Kubernetes e Datadog.</li></ul></details></li>
+<li id="ano-2020" data-y="2020" data-c="Pitang"><span class="yi">2020</span><h3>Desenvolvedor de software</h3><p class="co"><b>Pitang</b>, agosto de 2020 a janeiro de 2021</p><p>Trabalhei com o arquiteto do projeto para definir práticas de engenharia e apresentar as decisões técnicas ao cliente.</p><details><summary>Tecnologias que usei</summary><ul><li>ASP.NET Core, Kafka, SQL Server, S3 e Docker.</li></ul></details></li>
+<li id="ano-2017" data-y="2017" data-c="Instituto Gesleade"><span class="yi">2017</span><h3>Desenvolvedor full stack, freelancer</h3><p class="co"><b>Instituto Gesleade</b>, abril de 2017 a agosto de 2021</p><p>Desenvolvi e mantive uma plataforma de gestão de documentos, da tela ao servidor.</p><details><summary>O que entreguei</summary><ul><li>Login único com OpenID Connect e Keycloak.</li><li>Geração automática de documentos e relatórios.</li><li>Telas em Angular e APIs em Java com Spring.</li></ul></details></li>
+<li id="ano-2013" data-y="2013" data-c="Caruaru"><span class="yi">2013</span><h3>Desenvolvedor e analista de sistemas</h3><p class="co"><b>Caruaru</b>, julho de 2013 a agosto de 2020</p><p>Comecei modernizando sistemas antigos. Com o tempo, passei a orientar outros desenvolvedores e a responder por decisões técnicas.</p><details><summary>O que entreguei</summary><ul><li>Migração de WebForms para ASP.NET MVC e ASP.NET Core.</li><li>Git, testes automatizados e CI/CD na rotina do time.</li><li>Login único com Identity Server.</li><li>Consultas e relatórios mais rápidos em PostgreSQL e Oracle.</li></ul></details></li>
+</ol></div>
 </div></section>
 <section class="s"><div class="w"><h2>Com o que trabalho</h2><p class="stack">Go, Java e .NET. Kafka, Kubernetes, AWS e Azure. Microsserviços, arquitetura orientada a eventos, observabilidade e SRE.</p></div></section>
 <section class="w two edu"><div><h2>Formação</h2><p>MBA em Gestão de Projetos, FAVIP (2015)<br>Tecnólogo em Análise e Desenvolvimento de Sistemas, FAFICA (2013)</p></div><div><h2>Idiomas</h2><p>Português nativo, inglês e espanhol em nível profissional</p></div></section>
@@ -106,4 +120,11 @@ arq:['Você sabe o que mudar primeiro, e por quê.','O plano vem em etapas, para
 const el=document.getElementById('ex'),bs=[...document.querySelectorAll('h1 button')];
 const show=k=>{const e=ex[k];el.innerHTML=`<div><h2>${e[0]}</h2><p>${e[1]}</p><small>Exemplo com dados fictícios. Para ver outro, escolha outra parte da frase acima.</small></div><div class="sheet" data-in>${e[2]}</div>`;bs.forEach(b=>b.setAttribute('aria-pressed',b.dataset.k==k))};
 bs.forEach(b=>b.addEventListener('click',()=>show(b.dataset.k)));
+document.documentElement.classList.add('js');
+const yr=document.querySelector('.yr'),yc=document.querySelector('.yc'),jobs=[...document.querySelectorAll('.jobs>li')],yl=[...document.querySelectorAll('.tl nav a')];
+yr.innerHTML='<span>0\n1\n2\n3\n4\n5\n6\n7\n8\n9</span>'.repeat(4);
+let cur;const mark=()=>{const line=innerHeight*.45,j=jobs.filter(l=>l.getBoundingClientRect().top<line).pop()||jobs[0];if(j==cur)return;cur=j;
+[...j.dataset.y].forEach((d,i)=>yr.children[i].style.setProperty('--d',d));yc.textContent=j.dataset.c;
+yl.forEach(a=>a.hash=='#ano-'+j.dataset.y?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'))};
+addEventListener('scroll',mark,{passive:true});addEventListener('resize',mark);mark();
 }</script></body></html>
