@@ -1,130 +1,491 @@
-<!DOCTYPE html>
-<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Kevin Allen: automação com IA, software e arquitetura</title>
-<meta name="description" content="Kevin Allen ajuda empresas a automatizar processos com IA, desenvolver software e rever a arquitetura de sistemas. Atendimento remoto, de Caruaru/PE.">
-<link rel="canonical" href="https://kevinallen.dev/">
-<meta property="og:type" content="website"><meta property="og:url" content="https://kevinallen.dev/"><meta property="og:locale" content="pt_BR">
-<meta property="og:title" content="Kevin Allen: automação com IA, software e arquitetura">
-<meta property="og:description" content="Ajudo empresas a automatizar com IA, desenvolver software e rever a arquitetura.">
-<meta name="theme-color" content="#ffffff">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231c3fd6'/%3E%3Cpath d='M10 7v18M22 7L11 17M15 14l8 11' stroke='%23fff' stroke-width='3.5' fill='none'/%3E%3C/svg%3E">
-<link rel="preload" href="fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
-<style>
-@font-face{font-family:Figtree;src:url(fonts/figtree.woff2) format("woff2");font-weight:300 900;font-display:swap}
-:root{color-scheme:light;--ink:#121316;--mute:#5b5f69;--blue:#1c3fd6;--pale:#eef1fb}
-*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth}
-body{margin:0;background:#fff;color:var(--ink);font:17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
-a{color:inherit;text-underline-offset:.2em}
-:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:4px}
-.w{max-width:1240px;margin:auto;padding-inline:clamp(20px,4vw,48px)}
-h1,h2,h3,p,ul,dl,dd{margin:0;padding:0}
-h2,h3{font-weight:560;letter-spacing:-.015em;line-height:1.1;text-wrap:balance}
-header .w{display:flex;justify-content:space-between;align-items:center;gap:20px;min-height:76px}
-header a{text-decoration:none;padding-block:12px}header a:hover{text-decoration:underline}
-.name{font-weight:650}nav{display:flex;gap:clamp(14px,2.4vw,32px);font-size:16px}
-.open{padding-block:clamp(36px,7vh,84px) clamp(36px,6vh,64px)}
-h1{font-size:clamp(35px,6.3vw,84px);font-weight:560;letter-spacing:-.025em;line-height:1.1}
-h1 button{all:unset;display:block;cursor:pointer;color:#858993;transition:color .2s}
-h1 button:hover{color:#4b4f59}h1 button[aria-pressed=true]{color:var(--blue)}
-h1 button:focus-visible{outline:3px solid var(--blue);outline-offset:4px;border-radius:6px}
-.lead{display:flex;flex-wrap:wrap;gap:24px 48px;align-items:center;margin-top:36px}
-.lead p{max-width:52ch;font-size:19px;color:var(--mute)}
-.btn{display:inline-block;background:var(--ink);color:#fff;text-decoration:none;font-weight:600;padding:14px 22px;border-radius:8px}
-.btn:hover{background:var(--blue)}
-.demo{background:var(--blue);color:#fff;padding-block:clamp(36px,5vw,72px)}
-.demo .w{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:32px clamp(32px,5vw,80px);align-items:center;min-height:400px}
-.demo h2{font-size:clamp(26px,2.8vw,38px)}.demo p{margin-top:14px;color:#dfe5ff}
-.demo small{display:block;margin-top:18px;font-size:14px;color:#dfe5ff}
-.sheet{background:#fff;color:var(--ink);border-radius:12px;padding:clamp(18px,2.6vw,34px)}
-.row{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,3fr) minmax(0,5fr);gap:4px 20px;padding-block:15px;font-size:16px}
-.row+.row{border-top:1px solid #e2e5ee}.row b{font-weight:600}.row i{font-style:normal;color:var(--mute)}
-.person{color:#b3340f}
-.tr{display:grid;grid-template-columns:150px minmax(0,1fr) 58px;gap:12px;align-items:center;padding-block:7px;font-size:15px}
-.tr span:nth-child(2){height:18px;position:relative}.tr u{position:absolute;inset-block:0;background:var(--blue);border-radius:3px}
-.tr span:last-child{text-align:right;font-variant-numeric:tabular-nums}
-.sheet h3{font-size:18px;letter-spacing:0;margin-bottom:12px}
-.plan{grid-template-columns:72px minmax(0,1fr) minmax(0,1fr)}
-.sheet[data-in]{animation:in .3s ease-out}@keyframes in{from{opacity:0;transform:translateY(8px)}}
-section.s{padding-block:clamp(64px,9vw,128px)}
-.two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:20px clamp(32px,6vw,96px)}
-.svc+.svc{margin-top:clamp(56px,7vw,100px)}
-.svc h2{font-size:clamp(28px,3.4vw,46px)}.svc p{font-size:clamp(18px,1.6vw,22px);line-height:1.5;max-width:56ch}
-.pale{background:var(--pale)}
-.big{font-size:clamp(30px,4.6vw,62px)}
-.facts{display:flex;flex-wrap:wrap;gap:24px clamp(36px,7vw,104px);margin-top:36px}.facts div{display:flex;flex-direction:column-reverse}
-.facts dd{font-size:clamp(25px,2.6vw,34px);font-weight:560;letter-spacing:-.015em;line-height:1.2}.facts dt{color:var(--mute)}
-.tl{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,6vw,96px);margin-top:clamp(56px,7vw,96px)}
-.tl aside{display:none;position:sticky;top:20vh;align-self:start}.js .tl aside{display:block}
-.yr{display:flex;height:1em;overflow:hidden;font-size:clamp(104px,14.5vw,196px);font-weight:600;letter-spacing:-.03em;line-height:1;color:var(--blue);font-variant-numeric:tabular-nums;margin-left:-.04em}
-.yr span{display:block;width:.585em;text-align:center;white-space:pre-line;transform:translateY(calc(var(--d)*-1em));transition:transform .6s cubic-bezier(.2,.8,.2,1)}
-.yc{font-size:21px;font-weight:600;margin-top:14px}
-.tl nav{gap:4px 18px;flex-wrap:wrap;margin-top:18px}.tl nav a{color:var(--mute);text-decoration:none;padding-block:10px;font-variant-numeric:tabular-nums}.tl nav a:hover{text-decoration:underline}
-.tl nav a[aria-current]{color:var(--blue);font-weight:650}
-.jobs{list-style:none;margin:0;padding:0}.jobs>li{scroll-margin-top:20vh;padding-bottom:clamp(60px,10vh,104px)}.jobs>li:last-child{padding-bottom:0}
-.jobs h3{font-size:clamp(25px,2.7vw,36px)}.jobs p{max-width:56ch;font-size:18px;margin-top:14px}.jobs .co{color:var(--mute);margin-top:8px}.co b{color:var(--ink);font-weight:600}
-.yi{display:block;font-size:52px;font-weight:600;letter-spacing:-.03em;line-height:1.1;color:var(--blue);margin-bottom:8px}.js .yi{display:none}
-details{margin-top:18px;max-width:600px}summary{cursor:pointer;font-weight:600;padding-block:11px;color:var(--blue)}summary:hover{text-decoration:underline;text-underline-offset:.2em}
-details ul{padding:2px 0 6px 20px}details li{padding-block:4px}
-.stack{font-size:clamp(25px,3.3vw,44px);line-height:1.28;letter-spacing:-.015em;font-weight:500;max-width:26em;margin-top:24px}
-.edu{padding-bottom:clamp(64px,9vw,128px)}.edu h2{font-size:24px;margin-bottom:12px}
-.end{background:var(--blue);color:#fff;padding-block:clamp(72px,10vw,140px)}
-.end p{max-width:52ch;font-size:19px;margin:20px 0 44px;color:#dfe5ff}
-.mail{font-size:clamp(25px,5.6vw,76px);font-weight:560;letter-spacing:-.025em;line-height:1.15;text-decoration-thickness:.05em}
-.end :focus-visible{outline-color:#fff}.links{display:flex;flex-wrap:wrap;gap:8px 32px;margin-top:32px}.links a{padding-block:8px}
-footer{padding-block:36px;font-size:15px;color:var(--mute)}footer .w{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 40px}
-@media(max-width:800px){.demo .w,.two,.tl{grid-template-columns:minmax(0,1fr)}.demo .w{min-height:0}.js .tl aside{display:none}.js .yi{display:block}.jobs>li{scroll-margin-top:24px}
-.row,.plan{grid-template-columns:minmax(0,1fr)}.tr{grid-template-columns:104px minmax(0,1fr) 52px}.lead{margin-top:28px}}
-@media(max-width:480px){header nav a:not(:last-child){display:none}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
-</style></head><body>
-<header><div class="w"><a class="name" href="#topo">Kevin Allen</a><nav aria-label="Principal"><a href="#servicos">Serviços</a><a href="#experiencia">Experiência</a><a href="#contato">Contato</a></nav></div></header>
-<main id="topo">
-<section class="w open">
-<h1>Ajudo empresas a <button aria-pressed="true" aria-controls="ex" data-k="ia">automatizar com IA,</button> <button aria-pressed="false" aria-controls="ex" data-k="sw">desenvolver software</button> <button aria-pressed="false" aria-controls="ex" data-k="arq">e rever a arquitetura.</button></h1>
-<div class="lead"><p>Sou Kevin Allen, engenheiro de software e líder técnico no Mercado Livre. Atendo remotamente, de Caruaru, Pernambuco.</p><a class="btn" href="mailto:contato@kevinallen.dev?subject=Projeto%20ou%20consultoria">Falar sobre um projeto</a></div>
-</section>
-<section class="demo" aria-label="Exemplo do serviço escolhido"><div class="w" id="ex" aria-live="polite"><div><h2>O agente resolve o repetitivo. O resto chega a uma pessoa.</h2><p>Cada decisão fica registrada com o motivo.</p><small>Exemplo com dados fictícios. Para ver outro, escolha outra parte da frase acima.</small></div><div class="sheet"><div class="row"><b>“Preciso da segunda via do boleto”</b><span class="">Agente resolve</span><i>Pedido padrão, dados conferidos</i></div><div class="row"><b>“Qual o prazo da minha entrega?”</b><span class="">Agente resolve</span><i>Consulta ao ERP</i></div><div class="row"><b>“Fui cobrado duas vezes”</b><span class="person">Vai para uma pessoa</span><i>Envolve reembolso, exige análise</i></div></div></div></section>
-<div id="servicos">
-<section class="s"><div class="w">
-<div class="two svc"><h2>Automação de processos com IA</h2><p>Agentes e fluxos de atendimento que resolvem o repetitivo e passam para uma pessoa só o que exige julgamento. Integro ao seu CRM, ERP ou helpdesk, com regras de escalonamento e registro de cada decisão do agente.</p></div>
-<div class="two svc"><h2>Desenvolvimento de software</h2><p>Sistemas web, APIs e backends escaláveis, com contratos de API documentados, observabilidade desde o primeiro dia e testes no pipeline.</p></div>
-<div class="two svc"><h2>Consultoria em arquitetura distribuída</h2><p>Reviso pontos únicos de falha, gargalos, consistência e particionamento, com as trocas explícitas. Entrego um plano de migração em etapas que o time consegue executar.</p></div>
-</div></section></div>
-<section class="s pale" id="experiencia"><div class="w">
-<h2 class="big">Dos sistemas legados à logística do Mercado Livre</h2>
-<dl class="facts"><div><dt>programando</dt><dd>13 anos</dd></div><div><dt>no Mercado Livre</dt><dd>5 anos</dd></div><div><dt>no maior time que liderei</dt><dd>8 engenheiros</dd></div></dl>
-<div class="tl"><aside><div class="yr" aria-hidden="true"></div><p class="yc" aria-hidden="true">Mercado Livre</p><nav aria-label="Ir para o ano"><a href="#ano-2023">2023</a><a href="#ano-2021">2021</a><a href="#ano-2020">2020</a><a href="#ano-2017">2017</a><a href="#ano-2013">2013</a></nav></aside>
-<ol class="jobs">
-<li id="ano-2023" data-y="2023" data-c="Mercado Livre"><span class="yi">2023</span><h3>Líder técnico</h3><p class="co"><b>Mercado Livre</b>, janeiro de 2023 até hoje</p><p>Cuido da direção técnica de plataformas de logística críticas para o negócio e já liderei até 8 engenheiros. Do desenho da arquitetura à entrega, continuo com a mão no código.</p><details><summary>O que mudou nos sistemas</summary><ul><li>Sistemas degradados, reconstruídos em Go, ficaram mais confiáveis e fáceis de acompanhar.</li><li>Microsserviços fragmentados viraram um monólito modular, mais simples de operar e evoluir.</li><li>O cálculo de custo por trecho de rota passou a cobrir cenários fiscais e de frete grátis.</li></ul></details></li>
-<li id="ano-2021" data-y="2021" data-c="Mercado Livre"><span class="yi">2021</span><h3>Engenheiro de software sênior</h3><p class="co"><b>Mercado Livre</b>, a partir de julho de 2021</p><p>Entrei para trabalhar na arquitetura de um sistema central em Go. Também apoiava os colegas nas revisões de código e na investigação de problemas em produção.</p><details><summary>Tecnologias que usei</summary><ul><li>Go, MySQL, filas, S3 e Docker.</li><li>Kibana, Datadog e New Relic para acompanhar a produção.</li></ul></details></li>
-<li data-y="2021" data-c="Ambev Tech"><span class="yi">2021</span><h3>Engenheiro de software sênior</h3><p class="co"><b>Ambev Tech</b>, janeiro a julho de 2021</p><p>Desenvolvi serviços de alto desempenho para processar dados e fluxos de negócio, alinhando as decisões com arquitetos e áreas envolvidas.</p><details><summary>Tecnologias que usei</summary><ul><li>ASP.NET Core, PostgreSQL e MongoDB.</li><li>Azure, Docker, Kubernetes e Datadog.</li></ul></details></li>
-<li id="ano-2020" data-y="2020" data-c="Pitang"><span class="yi">2020</span><h3>Desenvolvedor de software</h3><p class="co"><b>Pitang</b>, agosto de 2020 a janeiro de 2021</p><p>Trabalhei com o arquiteto do projeto para definir práticas de engenharia e apresentar as decisões técnicas ao cliente.</p><details><summary>Tecnologias que usei</summary><ul><li>ASP.NET Core, Kafka, SQL Server, S3 e Docker.</li></ul></details></li>
-<li id="ano-2017" data-y="2017" data-c="Instituto Gesleade"><span class="yi">2017</span><h3>Desenvolvedor full stack, freelancer</h3><p class="co"><b>Instituto Gesleade</b>, abril de 2017 a agosto de 2021</p><p>Desenvolvi e mantive uma plataforma de gestão de documentos, da tela ao servidor.</p><details><summary>O que entreguei</summary><ul><li>Login único com OpenID Connect e Keycloak.</li><li>Geração automática de documentos e relatórios.</li><li>Telas em Angular e APIs em Java com Spring.</li></ul></details></li>
-<li id="ano-2013" data-y="2013" data-c="Caruaru"><span class="yi">2013</span><h3>Desenvolvedor e analista de sistemas</h3><p class="co"><b>Caruaru</b>, julho de 2013 a agosto de 2020</p><p>Comecei modernizando sistemas antigos. Com o tempo, passei a orientar outros desenvolvedores e a responder por decisões técnicas.</p><details><summary>O que entreguei</summary><ul><li>Migração de WebForms para ASP.NET MVC e ASP.NET Core.</li><li>Git, testes automatizados e CI/CD na rotina do time.</li><li>Login único com Identity Server.</li><li>Consultas e relatórios mais rápidos em PostgreSQL e Oracle.</li></ul></details></li>
-</ol></div>
-</div></section>
-<section class="s"><div class="w"><h2>Com o que trabalho</h2><p class="stack">Go, Java e .NET. Kafka, Kubernetes, AWS e Azure. Microsserviços, arquitetura orientada a eventos, observabilidade e SRE.</p></div></section>
-<section class="w two edu"><div><h2>Formação</h2><p>MBA em Gestão de Projetos, FAVIP (2015)<br>Tecnólogo em Análise e Desenvolvimento de Sistemas, FAFICA (2013)</p></div><div><h2>Idiomas</h2><p>Português nativo, inglês e espanhol em nível profissional</p></div></section>
-<section class="end" id="contato"><div class="w"><h2 class="big">Conte o que você precisa resolver</h2><p>Pode ser um projeto, uma revisão de arquitetura ou uma conversa sobre liderança técnica.</p>
-<a class="mail" href="mailto:contato@kevinallen.dev">contato@kevinallen.dev</a><div class="links"><a href="mailto:kevinallenlf@gmail.com">kevinallenlf@gmail.com</a><a href="tel:+5581999990836">+55 81 99999-0836</a><a href="https://linkedin.com/in/kvnallen">LinkedIn</a><a href="https://github.com/kvnallen">GitHub</a></div></div></section>
-</main>
-<footer><div class="w"><span>K A Lima Ferreira Ltda, CNPJ 49.555.728/0001-79</span><span>Rua Carmopolis, 227, Nova Caruaru, Caruaru/PE, 55014-664</span></div></footer>
-<script>{
-const ex={
-ia:['O agente resolve o repetitivo. O resto chega a uma pessoa.','Cada decisão fica registrada com o motivo.',
- [['“Preciso da segunda via do boleto”','Agente resolve','Pedido padrão, dados conferidos'],['“Qual o prazo da minha entrega?”','Agente resolve','Consulta ao ERP'],['“Fui cobrado duas vezes”','Vai para uma pessoa','Envolve reembolso, exige análise']].map(r=>`<div class="row"><b>${r[0]}</b><span class="${r[1][0]=='V'?'person':''}">${r[1]}</span><i>${r[2]}</i></div>`).join('')],
-sw:['Você enxerga onde o tempo de cada pedido é gasto.','Observabilidade entra no primeiro dia, junto com o contrato da API e os testes.',
- '<h3>Criar pedido: 120 ms</h3>'+[['API',0,120],['Validação',5,15],['Banco',22,60],['Fila de eventos',84,30]].map(r=>`<div class="tr"><span>${r[0]}</span><span><u style="left:${r[1]/1.2}%;width:${r[2]/1.2}%"></u></span><span>${r[2]} ms</span></div>`).join('')],
-arq:['Você sabe o que mudar primeiro, e por quê.','O plano vem em etapas, para a operação não parar durante a mudança.',
- '<h3>Plano para uma loja que para quando o estoque falha</h3>'+[['Separar pedidos de estoque','A loja continua vendendo se o estoque parar'],['Criar uma cópia do banco de dados','Uma falha no banco deixa de tirar tudo do ar'],['Testar a recuperação','O time sabe o que fazer antes do problema']].map((r,i)=>`<div class="row plan"><span>Etapa ${i+1}</span><b>${r[0]}</b><i>${r[1]}</i></div>`).join('')]};
-const el=document.getElementById('ex'),bs=[...document.querySelectorAll('h1 button')];
-const show=k=>{const e=ex[k];el.innerHTML=`<div><h2>${e[0]}</h2><p>${e[1]}</p><small>Exemplo com dados fictícios. Para ver outro, escolha outra parte da frase acima.</small></div><div class="sheet" data-in>${e[2]}</div>`;bs.forEach(b=>b.setAttribute('aria-pressed',b.dataset.k==k))};
-bs.forEach(b=>b.addEventListener('click',()=>show(b.dataset.k)));
-document.documentElement.classList.add('js');
-const yr=document.querySelector('.yr'),yc=document.querySelector('.yc'),jobs=[...document.querySelectorAll('.jobs>li')],yl=[...document.querySelectorAll('.tl nav a')];
-yr.innerHTML='<span>0\n1\n2\n3\n4\n5\n6\n7\n8\n9</span>'.repeat(4);
-let cur;const mark=()=>{const line=innerHeight*.45,j=jobs.filter(l=>l.getBoundingClientRect().top<line).pop()||jobs[0];if(j==cur)return;cur=j;
-[...j.dataset.y].forEach((d,i)=>yr.children[i].style.setProperty('--d',d));yc.textContent=j.dataset.c;
-yl.forEach(a=>a.hash=='#ano-'+j.dataset.y?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'))};
-addEventListener('scroll',mark,{passive:true});addEventListener('resize',mark);mark();
-}</script></body></html>
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kevin Allen · Automação com IA e software, direto com quem faz</title>
+  <meta name="description" content="Automação de processos com IA, desenvolvimento de software e consultoria em arquitetura. Você fala direto com Kevin Allen, da primeira conversa à entrega.">
+  <meta name="theme-color" content="#08312E">
+  <link rel="canonical" href="https://kevinallen.dev/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:url" content="https://kevinallen.dev/">
+  <meta property="og:title" content="Kevin Allen: direto com quem faz">
+  <meta property="og:description" content="Automação com IA, software sob medida e arquitetura de sistemas. Você fala com quem desenha e constrói.">
+  <meta property="og:image" content="https://kevinallen.dev/og.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Letreiro: Direto com quem faz. Kevin Allen, automação com IA, software e arquitetura.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230B0E0D'/%3E%3Cpath d='M0 16h32' stroke='%23FFC61A' stroke-width='5'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%230B0E0D' stroke='%23F4F1E6' stroke-width='4'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:wght@800&family=Sofia+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <script>document.documentElement.classList.add('js');</script>
+  <style>
+    :root {
+      --sign: #0B0E0D;
+      --enamel: #08312E;
+      --white: #F4F1E6;
+      --soft: #B4DECB;
+      --l1: #FFC61A;
+      --l2: #FF8552;
+      --l3: #8CCBF2;
+      --line: var(--l1);
+      --display: "Sofia Sans Extra Condensed", "Arial Narrow", sans-serif;
+      --text: "Sofia Sans", system-ui, sans-serif;
+      --u: min(1vw, 24px);
+      --gutter: clamp(20px, 3.333vw, 80px);
+      --ease: cubic-bezier(.16, 1, .3, 1);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { background: var(--sign); scroll-behavior: smooth; scroll-padding-top: 76px; -webkit-text-size-adjust: 100%; scrollbar-color: var(--l1) var(--sign); }
+    body { margin: 0; background: var(--enamel); color: var(--white); font: 400 1.1875rem/1.5 var(--text); }
+    h1, h2, h3, p, ol, ul, dl, dd { margin: 0; padding: 0; }
+    ol, ul { list-style: none; }
+    a { color: inherit; text-decoration-thickness: 2px; text-underline-offset: .22em; }
+    button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+    :focus-visible { outline: 3px solid var(--white); outline-offset: 4px; }
+    ::selection { background: var(--l1); color: var(--sign); }
+    .big { font: 800 clamp(3.25rem, 7.4vw, 8rem)/.98 var(--display); text-transform: uppercase; text-wrap: balance; }
+    .skip { position: absolute; left: var(--gutter); top: -100px; z-index: 10; background: var(--white); color: var(--sign); padding: 12px 18px; font-weight: 700; }
+    .skip:focus { top: 12px; }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; min-height: 56px; padding: 14px 28px;
+      background: var(--line); color: var(--sign); border-radius: 6px;
+      font-weight: 700; font-size: 1.375rem; line-height: 1.2; text-decoration: none; text-align: center;
+      transition: background-color 200ms var(--ease);
+    }
+    .btn:hover { background: var(--white); }
+    .btn:active { translate: 0 1px; }
+
+    /* Cabeçalho */
+    header { background: var(--enamel); padding: 0 var(--gutter); min-height: 76px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; column-gap: 32px; }
+    header a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; text-decoration: none; }
+    header a:hover { text-decoration: underline; }
+    .name { font-size: 1.5rem; font-weight: 700; }
+    header ul { display: flex; gap: clamp(18px, 2.8vw, 40px); }
+
+    /* Letreiro: a moldura e o título não mudam, só a placa e o itinerário rolam */
+    .sign { background: var(--sign); display: grid; grid-template-columns: calc(20 * var(--u)) 1fr; position: relative; }
+    .plate { background: var(--line); color: var(--sign); padding: calc(1.9 * var(--u)) 16px calc(1.4 * var(--u)) var(--gutter); display: flex; flex-direction: column; justify-content: space-between; overflow: hidden; transition: background-color 300ms var(--ease); }
+    .plate-label { font-weight: 700; font-size: clamp(1.125rem, 1.55vw, 2rem); line-height: 1.15; max-width: 8em; text-wrap: balance; }
+    .plate-num { font: 800 calc(17.4 * var(--u))/.76 var(--display); }
+    .window { overflow: hidden; padding: calc(1.6 * var(--u)) var(--gutter) calc(2 * var(--u)) calc(3 * var(--u)); }
+    h1 { font: 800 calc(15.5 * var(--u))/.84 var(--display); text-transform: uppercase; white-space: nowrap; }
+    h1 span { display: block; }
+    h1 .go { color: var(--line); transition: color 300ms var(--ease); }
+    .lede { max-width: 38em; font-size: clamp(1.125rem, 1.5vw, 2rem); line-height: 1.36; }
+
+    /* Itinerário */
+    .route { position: relative; padding: 28px var(--gutter) 52px; display: grid; grid-template-columns: minmax(300px, 1.2fr) 3fr; gap: 32px; }
+    .route::before { content: ""; position: absolute; left: 0; right: 0; top: 42px; height: 12px; background: var(--line); transition: background-color 300ms var(--ease); }
+    .stops { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+    .stop { position: relative; padding-top: 68px; }
+    .stop::before { content: ""; position: absolute; left: 0; top: 0; width: 40px; height: 40px; border-radius: 50%; border: 10px solid var(--white); background: var(--enamel); }
+    .stop h2 { font-size: 1.5rem; line-height: 1.2; font-weight: 700; }
+    .stop p { color: var(--soft); margin-top: 6px; max-width: 17em; text-wrap: pretty; }
+    .roll { overflow: hidden; position: relative; }
+    .ghost { position: absolute; inset: 0; }
+
+    /* Seletor de linhas */
+    .lines { background: var(--sign); display: grid; grid-template-columns: 1fr 1.2fr .8fr; padding: 0 var(--gutter); }
+    html:not(.js) .lines { display: none; }
+    .lines button { display: flex; align-items: center; gap: 18px; min-height: 112px; text-align: left; font: 800 clamp(2rem, 3.4vw, 4.5rem)/1 var(--display); text-transform: uppercase; color: var(--soft); transition: color 200ms var(--ease); }
+    .lines button:hover, .lines button[aria-pressed="true"] { color: var(--white); }
+    .lines button[aria-pressed="true"] span:last-child { text-decoration: underline; text-decoration-color: var(--c); text-decoration-thickness: 6px; text-underline-offset: .16em; }
+    .chip { background: var(--c); color: var(--sign); font: 800 1em/1 var(--display); padding: .08em .2em .04em; }
+    [data-l="1"] { --c: var(--l1); } [data-l="2"] { --c: var(--l2); } [data-l="3"] { --c: var(--l3); }
+
+    /* Serviços */
+    .services { padding: clamp(72px, 9vw, 168px) 0 0; }
+    .first { padding: 0 var(--gutter) clamp(72px, 8vw, 144px); display: grid; grid-template-columns: 1fr 1fr; gap: 48px clamp(40px, 7vw, 160px); }
+    .first > div > p, .svc > p { max-width: 34em; margin-top: 24px; text-wrap: pretty; }
+    .svc-title { display: flex; align-items: flex-start; gap: .22em; }
+    .svc-title .chip { margin-top: .06em; line-height: .74; padding: .1em .18em .06em; }
+    .ticket { margin-top: 32px; display: grid; grid-template-columns: max-content 1fr; gap: 10px 24px; max-width: 34em; }
+    .ticket dt { font-weight: 700; color: var(--c); }
+    .first .btn, .svc .btn { margin-top: 36px; background: var(--c); }
+    .first .btn:hover, .svc .btn:hover { background: var(--white); }
+    .pair { display: grid; grid-template-columns: 1.15fr 1fr; background: var(--sign); }
+    .svc { padding: clamp(48px, 5.5vw, 104px) var(--gutter); border-top: 12px solid var(--c); }
+    .svc h2 { font-size: clamp(3rem, 5.2vw, 6.5rem); }
+
+    /* Exemplo de automação */
+    .demo { align-self: start; }
+    .demo > h3 { margin: 0; font-size: 1.5rem; line-height: 1.25; }
+    .demo > p { color: var(--soft); }
+    .choices { display: flex; flex-wrap: wrap; gap: 12px; margin: 24px 0 32px; }
+    html:not(.js) .choices { display: none; }
+    .choices button { min-height: 48px; padding: 10px 20px; border: 2px solid var(--soft); border-radius: 6px; font-weight: 700; transition: background-color 200ms var(--ease), color 200ms var(--ease); }
+    .choices button:hover { border-color: var(--white); }
+    .choices button[aria-pressed="true"] { background: var(--white); border-color: var(--white); color: var(--sign); }
+    .trip { position: relative; }
+    .trip::before { content: ""; position: absolute; left: 14px; top: 14px; bottom: 40px; width: 12px; background: var(--l1); transform-origin: top; }
+    .trip li { position: relative; padding: 2px 0 32px 68px; min-height: 104px; }
+    .trip li::before { content: ""; position: absolute; left: 0; top: 0; width: 40px; height: 40px; border-radius: 50%; border: 10px solid var(--white); background: var(--enamel); }
+    .trip li:last-child { padding-bottom: 0; min-height: 0; }
+    .trip li:last-child::before { background: var(--l1); }
+    .trip.handoff li:last-child::before { background: var(--l2); border-color: var(--l2); }
+    .trip strong { display: block; font-size: 1.25rem; line-height: 1.5; }
+    .trip span { color: var(--soft); }
+
+    /* Experiência */
+    .career { background: var(--enamel); padding: clamp(72px, 9vw, 168px) var(--gutter); }
+    .career-head { display: grid; grid-template-columns: 1fr 1fr; gap: 24px clamp(40px, 7vw, 160px); align-items: center; }
+    .career-head .big { font-size: clamp(3.75rem, 10vw, 15rem); white-space: nowrap; }
+    .career-head p { max-width: 34em; font-size: 1.375rem; text-wrap: pretty; }
+    .ml { margin: clamp(48px, 5vw, 88px) calc(-1 * var(--gutter)) 0; background: var(--white); color: var(--sign); padding: clamp(32px, 4vw, 72px) var(--gutter); }
+    .ml h3 { font-size: calc(18.3 * var(--u)); white-space: nowrap; }
+    .ml > p { margin-top: 16px; }
+    .ml ol { position: relative; margin-top: 36px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 32px; }
+    .ml ol::before { content: ""; position: absolute; left: 0; right: calc(-1 * var(--gutter)); top: 14px; height: 12px; background: var(--enamel); }
+    .ml li { position: relative; padding-top: 60px; }
+    .ml li::before { content: ""; position: absolute; left: 0; top: 0; width: 40px; height: 40px; border-radius: 50%; border: 10px solid var(--enamel); background: var(--white); }
+    .ml li:last-child::before { background: var(--l1); }
+    .ml strong { display: block; font-size: 1.5rem; line-height: 1.25; }
+    .facts { margin-top: clamp(40px, 5vw, 80px); display: grid; grid-template-columns: max-content 1fr; gap: 18px clamp(32px, 6vw, 120px); }
+    .facts dt { font-weight: 700; }
+    .facts dd { color: var(--soft); max-width: 46em; }
+
+    /* Contato */
+    .contact { background: var(--l1); color: var(--sign); padding: clamp(64px, 7.5vw, 136px) var(--gutter); }
+    .contact :focus-visible, .ml :focus-visible { outline-color: var(--sign); }
+    .contact ::selection { background: var(--sign); color: var(--l1); }
+    .contact h2 { font-size: max(3.75rem, calc(13.8 * var(--u))); }
+    .contact-body { margin-top: clamp(28px, 3vw, 56px); display: grid; grid-template-columns: 1fr 1fr; gap: 36px clamp(40px, 7vw, 160px); align-items: start; }
+    .contact-body > p { font-size: clamp(1.25rem, 1.7vw, 2rem); line-height: 1.4; max-width: 28em; text-wrap: pretty; }
+    .contact .btn { background: var(--sign); color: var(--white); font-size: clamp(1.375rem, 2vw, 2rem); min-height: 72px; padding-inline: 36px; }
+    .contact .btn:hover { background: var(--white); color: var(--sign); }
+    .mail { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 20px; margin-top: 24px; font-weight: 700; font-size: 1.25rem; }
+    .mail a, .mail button, .more a { display: inline-flex; align-items: center; min-height: 44px; }
+    .mail button { border: 2px solid var(--sign); border-radius: 6px; padding: 6px 14px; font-size: 1rem; }
+    .mail button:hover { background: var(--sign); color: var(--l1); }
+    html:not(.js) .mail button { display: none; }
+    .more { display: flex; flex-wrap: wrap; gap: 0 28px; font-weight: 600; }
+
+    /* Rodapé: dados do cadastro da empresa */
+    footer { background: var(--sign); padding: 56px var(--gutter) 48px; }
+    footer h2 { font-size: 1.25rem; }
+    footer dl { margin-top: 20px; display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 24px 40px; font-size: 1.0625rem; }
+    footer dt { color: var(--soft); }
+    footer dd a { display: inline-flex; align-items: center; min-height: 44px; }
+
+    @media (min-width: 1200px) {
+      .lede { position: absolute; left: calc(61 * var(--u)); right: var(--gutter); top: calc(2.9 * var(--u)); }
+      header { position: sticky; top: 0; z-index: 5; }
+    }
+    @media (min-width: 900px) and (max-width: 1199px) {
+      .lede { margin: 24px 0 16px; }
+      .plate { justify-content: flex-start; gap: 24px; }
+    }
+    @media (max-width: 899px) {
+      html { scroll-padding-top: 0; }
+      header { padding-block: 6px; min-height: 0; }
+      .sign { grid-template-columns: 1fr; }
+      .plate { flex-direction: row-reverse; justify-content: flex-end; align-items: center; gap: 16px; padding: 10px var(--gutter); }
+      .plate-label { max-width: none; font-size: 1.25rem; }
+      .plate-num { font-size: 3.5rem; line-height: .9; }
+      .window { padding: 16px var(--gutter) 24px; }
+      h1 { font-size: calc((100vw - 2 * var(--gutter)) / 4.72); line-height: .88; }
+      h1 .go { font-size: 2.1em; line-height: .8; margin-bottom: .06em; }
+      .lede { margin-top: 18px; }
+      .route { grid-template-columns: 1fr; gap: 28px; padding: 24px var(--gutter) 40px; }
+      .route::before { left: calc(var(--gutter) + 14px); right: auto; top: 52px; bottom: 120px; width: 12px; height: auto; }
+      .board .btn { width: 100%; padding-inline: 12px; }
+      .stops { grid-template-columns: 1fr; gap: 24px; }
+      .stop { padding: 4px 0 0 64px; min-height: 64px; }
+      .stop p { max-width: none; }
+      .board { padding-top: 0; }
+      .board::before { top: 8px; }
+      /* No celular o seletor ocupa o lugar da placa, à vista do título que ele muda */
+      #hero { display: flex; flex-direction: column; }
+      .js .plate { display: none; }
+      .lines { order: -1; display: flex; gap: 10px; padding-block: 12px; }
+      .lines button { min-height: 52px; gap: 12px; font-size: 1.5rem; line-height: .95; }
+      .lines button .chip { display: grid; place-items: center; min-width: 52px; min-height: 52px; font-size: 2.25rem; padding: 0; }
+      .lines button span:last-child { max-width: 6.5em; }
+      .lines button[aria-pressed="true"] { flex: 1; }
+      .lines button[aria-pressed="true"] span:last-child { text-decoration: none; }
+      .lines button[aria-pressed="false"] span:last-child { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+      .first, .pair, .career-head, .contact-body { grid-template-columns: 1fr; }
+      .ml ol { grid-template-columns: 1fr; gap: 20px; }
+      .ml ol::before { left: 14px; right: auto; top: 14px; bottom: 40px; width: 12px; height: auto; }
+      .ml li { padding: 2px 0 0 64px; min-height: 72px; }
+      .ml h3 { font-size: calc((100vw - 2 * var(--gutter)) / 3.1); white-space: normal; }
+      .facts { grid-template-columns: 1fr; gap: 2px; }
+      .facts dd { margin-bottom: 18px; }
+      .contact .btn { width: 100%; padding-inline: 16px; }
+    }
+    @media (max-width: 420px) { header ul { width: 100%; justify-content: space-between; } }
+
+    /* Ao abrir, o letreiro rola até o destino. Nada mais na página espera por isso. */
+    @media (prefers-reduced-motion: no-preference) {
+      h1 span { animation: roll-in 900ms var(--ease) both; }
+      @keyframes roll-in { from { transform: translateY(-1.1em); } }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition: none !important; }
+    }
+    @media print { .lines, .choices, .skip { display: none; } header { position: static; } }
+  </style>
+</head>
+<body id="topo">
+  <a class="skip" href="#main">Pular para o conteúdo</a>
+
+  <header>
+    <a class="name" href="#topo" aria-label="Kevin Allen, voltar ao início">Kevin Allen</a>
+    <nav aria-label="Principal">
+      <ul>
+        <li><a href="#servicos">Serviços</a></li>
+        <li><a href="#experiencia">Experiência</a></li>
+        <li><a href="#contato">Contato</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section id="hero" aria-labelledby="titulo">
+      <div class="sign">
+        <div class="plate" id="plate">
+          <div class="roll"><p class="plate-label" data-roll="label">Automação com IA</p></div>
+          <div class="roll"><p class="plate-num" data-roll="num" aria-hidden="true">01</p></div>
+        </div>
+        <div class="window">
+          <h1 id="titulo"><span class="go">Direto</span> <span>com quem faz</span></h1>
+          <p class="lede">Automatizo o trabalho repetitivo e construo o sistema que a sua empresa precisa. Da primeira conversa à entrega, você fala comigo: líder técnico no Mercado Livre, com mais de 10 anos de software.</p>
+        </div>
+      </div>
+
+      <div class="route">
+        <div class="stop board"><a class="btn" id="cta" href="https://wa.me/5581999990836?text=Oi%2C%20Kevin.%20Quero%20automatizar%20uma%20tarefa%20da%20minha%20empresa.">Chamar no WhatsApp</a></div>
+        <ol class="stops" id="stops">
+          <li class="stop"><div class="roll"><div><h2>Você conta o que se repete</h2><p>Em português claro. A parte técnica fica comigo.</p></div></div></li>
+          <li class="stop"><div class="roll"><div><h2>Eu desenho e construo</h2><p>A mesma pessoa, do início ao fim.</p></div></div></li>
+          <li class="stop"><div class="roll"><div><h2>A IA cuida do repetitivo</h2><p>Sua equipe fica com o que exige gente.</p></div></div></li>
+        </ol>
+      </div>
+
+      <div class="lines" role="group" aria-label="Ver o caminho de cada serviço">
+        <button type="button" data-l="1" aria-pressed="true"><span class="chip" aria-hidden="true">01</span><span>Automação com IA</span></button>
+        <button type="button" data-l="2" aria-pressed="false"><span class="chip" aria-hidden="true">02</span><span>Software sob medida</span></button>
+        <button type="button" data-l="3" aria-pressed="false"><span class="chip" aria-hidden="true">03</span><span>Arquitetura</span></button>
+      </div>
+      <p id="said" role="status" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></p>
+    </section>
+
+    <section id="servicos" class="services" aria-label="Serviços">
+      <article class="first" data-l="1">
+        <div>
+          <h2 class="big svc-title"><span class="chip" aria-hidden="true">01</span><span>Automação com IA</span></h2>
+          <p>Toda empresa tem tarefas que alguém repete o dia inteiro: responder a mesma pergunta, copiar dados, conferir pedidos. Eu construo agentes que assumem essa parte e chamam uma pessoa quando o caso exige.</p>
+          <dl class="ticket">
+            <dt>Para quem</dt><dd>Equipes que perdem horas com atendimento e tarefas manuais.</dd>
+            <dt>Aonde chega</dt><dd>O repetitivo anda sozinho, dentro do jeito que você já trabalha.</dd>
+          </dl>
+          <a class="btn" href="https://wa.me/5581999990836?text=Oi%2C%20Kevin.%20Quero%20automatizar%20uma%20tarefa%20da%20minha%20empresa.">Falar sobre automação</a>
+        </div>
+        <div class="demo">
+          <h3>Uma mensagem chega às 22h14. A loja está fechada.</h3>
+          <p>Exemplo ilustrativo. Escolha a mensagem e siga o caminho.</p>
+          <div class="choices" role="group" aria-label="Tipo de mensagem">
+            <button type="button" data-trip="0" aria-pressed="true">Pergunta comum</button>
+            <button type="button" data-trip="1" aria-pressed="false">Pedido fora do padrão</button>
+          </div>
+          <ol class="trip" id="trip" aria-live="polite">
+            <li><strong>O cliente escreve</strong><span>“Tem a camisa azul no M?”</span></li>
+            <li><strong>O agente consulta o estoque</strong><span>Encontra a peça e confere a quantidade.</span></li>
+            <li><strong>O agente responde na hora</strong><span>“Temos, sim. Quer que eu separe uma para você?”</span></li>
+            <li><strong>Pedido separado</strong><span>De manhã, a equipe só confere.</span></li>
+          </ol>
+        </div>
+      </article>
+
+      <div class="pair">
+        <article class="svc" data-l="2">
+          <h2 class="big svc-title"><span class="chip" aria-hidden="true">02</span><span>Software sob medida</span></h2>
+          <p>Quando a planilha não dá mais conta ou o sistema pronto não encaixa, eu construo o que falta: sistemas web, APIs que ligam suas ferramentas e a base que sustenta tudo isso.</p>
+          <dl class="ticket">
+            <dt>Para quem</dt><dd>Empresas que trabalham em volta das limitações do sistema.</dd>
+            <dt>Aonde chega</dt><dd>Um sistema feito para o seu processo e pronto para crescer.</dd>
+          </dl>
+          <a class="btn" href="https://wa.me/5581999990836?text=Oi%2C%20Kevin.%20Preciso%20de%20um%20sistema%20para%20a%20minha%20empresa.">Falar sobre software</a>
+        </article>
+        <article class="svc" data-l="3">
+          <h2 class="big svc-title"><span class="chip" aria-hidden="true">03</span><span>Arquitetura</span></h2>
+          <p>Seu sistema fica lento no pico, cai ou custa caro para mudar? Eu analiso como ele foi montado, mostro onde está o risco e digo o que resolver primeiro.</p>
+          <dl class="ticket">
+            <dt>Para quem</dt><dd>Times com um sistema que cresceu mais do que o previsto.</dd>
+            <dt>Aonde chega</dt><dd>Prioridades claras para o sistema aguentar o próximo passo.</dd>
+          </dl>
+          <a class="btn" href="https://wa.me/5581999990836?text=Oi%2C%20Kevin.%20Quero%20uma%20consultoria%20sobre%20o%20nosso%20sistema.">Falar sobre arquitetura</a>
+        </article>
+      </div>
+    </section>
+
+    <section id="experiencia" class="career" aria-labelledby="exp-titulo">
+      <div class="career-head"><h2 id="exp-titulo" class="big">Kevin Allen</h2>
+      <p>De Caruaru, atendo a distância. Há mais de 10 anos construo sistemas que precisam ficar no ar, hoje em uma das maiores empresas de tecnologia da América Latina.</p></div>
+      <div class="ml">
+        <h3 class="big">Mercado Livre</h3>
+        <ol>
+          <li><strong>Engenheiro de software sênior</strong>a partir de jul/2021</li>
+          <li><strong>Líder técnico</strong>desde jan/2023</li>
+        </ol>
+      </div>
+      <dl class="facts">
+        <dt>Antes</dt><dd>Ambev Tech (2021), Pitang (2020 a 2021), Instituto Gesleade, como freelancer (2017 a 2021), e desenvolvedor e analista de sistemas em Caruaru (2013 a 2020)</dd>
+        <dt>Linguagens</dt><dd>Go, Java e .NET</dd>
+        <dt>Infraestrutura</dt><dd>Kafka, Kubernetes, AWS e Azure</dd>
+        <dt>Especialidades</dt><dd>Sistemas distribuídos, microsserviços, arquitetura orientada a eventos, observabilidade e SRE</dd>
+        <dt>Formação</dt><dd>MBA em Gestão de Projetos, FAVIP (2015); Tecnólogo em Análise e Desenvolvimento de Sistemas, FAFICA (2013)</dd>
+        <dt>Idiomas</dt><dd>Português nativo, inglês e espanhol em nível profissional</dd>
+      </dl>
+    </section>
+
+    <section id="contato" class="contact" aria-labelledby="contato-titulo">
+      <h2 id="contato-titulo" class="big">O que toma o tempo da sua equipe?</h2>
+      <div class="contact-body">
+        <p>Duas linhas bastam: o que a sua empresa faz e qual tarefa se repete todo dia. Quem lê e responde sou eu.</p>
+        <div>
+          <a class="btn" href="https://wa.me/5581999990836?text=Oi%2C%20Kevin.%20Vim%20pelo%20site%20e%20quero%20contar%20o%20que%20toma%20o%20tempo%20da%20minha%20equipe.">Contar no WhatsApp</a>
+          <div class="mail"><a id="email" href="mailto:contato@kevinallen.dev">contato@kevinallen.dev</a><button type="button" id="copy">Copiar e-mail</button></div>
+          <p id="copied" role="status"></p>
+          <p class="more"><a href="tel:+5581999990836">+55 81 99999-0836</a><a href="https://linkedin.com/in/kvnallen" rel="me noopener">LinkedIn</a><a href="https://github.com/kvnallen" rel="me noopener">GitHub</a></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <h2>K A Lima Ferreira Ltda</h2>
+    <dl>
+      <div><dt>CNPJ</dt><dd>49.555.728/0001-79</dd></div>
+      <div><dt>Endereço</dt><dd>Rua Carmopolis, 227, Nova Caruaru<br>Caruaru/PE, CEP 55014-664</dd></div>
+      <div><dt>E-mail</dt><dd><a href="mailto:contato@kevinallen.dev">contato@kevinallen.dev</a></dd></div>
+      <div><dt>Telefone</dt><dd><a href="tel:+5581999990836">+55 81 99999-0836</a></dd></div>
+    </dl>
+  </footer>
+
+  <script>
+    (function () {
+      var calm = matchMedia('(prefers-reduced-motion: reduce)');
+      var EASE = 'cubic-bezier(.16, 1, .3, 1)';
+      function press(buttons, on) {
+        buttons.forEach(function (b) { b.setAttribute('aria-pressed', String(b === on)); });
+      }
+      // O texto novo entra na hora; só uma cópia do antigo sai rolando, então cliques rápidos nunca deixam conteúdo velho.
+      function roll(el, delay, update) {
+        var frame = el.parentElement, old = frame.querySelector('.ghost');
+        if (old) old.remove();
+        el.getAnimations && el.getAnimations().forEach(function (a) { a.cancel(); });
+        var ghost = el.cloneNode(true);
+        update();
+        if (calm.matches || !el.animate) return;
+        ghost.classList.add('ghost');
+        ghost.setAttribute('aria-hidden', 'true');
+        ghost.removeAttribute('data-roll');
+        frame.appendChild(ghost);
+        var time = { duration: 560, delay: delay, easing: EASE, fill: 'both' };
+        ghost.animate([{ transform: 'none' }, { transform: 'translateY(105%)' }], time).onfinish = function () { ghost.remove(); };
+        el.animate([{ transform: 'translateY(-105%)' }, { transform: 'none' }], { duration: 560, delay: delay, easing: EASE, fill: 'backwards' });
+      }
+
+      // Letreiro: escolher uma linha troca placa, itinerário e mensagem do WhatsApp
+      var LINES = {
+        1: { label: 'Automação com IA', msg: 'Oi, Kevin. Quero automatizar uma tarefa da minha empresa.', stops: [
+          ['Você conta o que se repete', 'Em português claro. A parte técnica fica comigo.'],
+          ['Eu desenho e construo', 'A mesma pessoa, do início ao fim.'],
+          ['A IA cuida do repetitivo', 'Sua equipe fica com o que exige gente.']] },
+        2: { label: 'Software sob medida', msg: 'Oi, Kevin. Preciso de um sistema para a minha empresa.', stops: [
+          ['Você mostra como trabalha', 'Inclusive a planilha que segura tudo.'],
+          ['Eu desenho e construo', 'A mesma pessoa, do início ao fim.'],
+          ['O sistema entra em uso', 'Feito para o seu processo, não o contrário.']] },
+        3: { label: 'Arquitetura', msg: 'Oi, Kevin. Quero uma consultoria sobre o nosso sistema.', stops: [
+          ['Você mostra o que trava', 'Lentidão, quedas ou mudanças caras.'],
+          ['Eu analiso o sistema', 'E aponto onde está o risco.'],
+          ['Seu time sabe por onde ir', 'Com as prioridades em ordem.']] }
+      };
+      var hero = document.getElementById('hero');
+      var label = hero.querySelector('[data-roll="label"]');
+      var num = hero.querySelector('[data-roll="num"]');
+      var stops = hero.querySelectorAll('.stops .roll > div');
+      var lineButtons = hero.querySelectorAll('.lines button');
+      lineButtons.forEach(function (b) {
+        b.addEventListener('click', function () {
+          if (b.getAttribute('aria-pressed') === 'true') return;
+          var id = b.dataset.l, line = LINES[id];
+          press(lineButtons, b);
+          hero.style.setProperty('--line', 'var(--l' + id + ')');
+          roll(label, 0, function () { label.textContent = line.label; });
+          roll(num, 0, function () { num.textContent = '0' + id; });
+          stops.forEach(function (s, i) {
+            roll(s, 80 * (i + 1), function () {
+              s.children[0].textContent = line.stops[i][0];
+              s.children[1].textContent = line.stops[i][1];
+            });
+          });
+          document.getElementById('cta').href = 'https://wa.me/5581999990836?text=' + encodeURIComponent(line.msg);
+          document.getElementById('said').textContent = line.label + ': ' + line.stops.map(function (s) { return s[0]; }).join(', ') + '.';
+        });
+      });
+
+      // Exemplo: a mensagem simples se resolve; a difícil chega a uma pessoa
+      var TRIPS = [
+        [['O cliente escreve', '“Tem a camisa azul no M?”'],
+         ['O agente consulta o estoque', 'Encontra a peça e confere a quantidade.'],
+         ['O agente responde na hora', '“Temos, sim. Quer que eu separe uma para você?”'],
+         ['Pedido separado', 'De manhã, a equipe só confere.']],
+        [['O cliente escreve', '“Quero 300 peças, com desconto e entrega em duas cidades.”'],
+         ['O agente reconhece a exceção', 'Desconto e entrega dividida fogem da regra.'],
+         ['O agente avisa o cliente', '“Vou passar para a nossa equipe, que fala com você de manhã.”'],
+         ['Uma pessoa assume', 'Com o resumo da conversa já pronto.']]
+      ];
+      var trip = document.getElementById('trip');
+      var tripItems = trip.querySelectorAll('li');
+      // A linha percorre as paradas: ao entrar na tela e a cada troca de mensagem
+      function travel() {
+        if (calm.matches || !trip.animate) return;
+        trip.animate([{ transform: 'scaleY(0)' }, { transform: 'none' }], { duration: 1300, easing: 'cubic-bezier(.3, 0, .2, 1)', pseudoElement: '::before' });
+        tripItems.forEach(function (li, i) {
+          li.getAnimations().forEach(function (a) { a.cancel(); });
+          li.animate([{ opacity: .2, transform: 'translateX(-10px)' }, { opacity: 1, transform: 'none' }], { duration: 480, delay: 280 * i, easing: EASE, fill: 'backwards' });
+        });
+      }
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver(function (seen, io) {
+          if (seen[0].isIntersecting) { io.disconnect(); travel(); }
+        }, { threshold: .15 }).observe(trip);
+      }
+      var tripButtons = document.querySelectorAll('[data-trip]');
+      tripButtons.forEach(function (b) {
+        b.addEventListener('click', function () {
+          if (b.getAttribute('aria-pressed') === 'true') return;
+          press(tripButtons, b);
+          trip.classList.toggle('handoff', b.dataset.trip === '1');
+          tripItems.forEach(function (li, i) {
+            var s = TRIPS[b.dataset.trip][i];
+            li.children[0].textContent = s[0];
+            li.children[1].textContent = s[1];
+          });
+          travel();
+        });
+      });
+
+      var copied = document.getElementById('copied');
+      document.getElementById('copy').addEventListener('click', function () {
+        var email = document.getElementById('email');
+        Promise.resolve().then(function () { return navigator.clipboard.writeText(email.textContent); }).then(
+          function () { copied.textContent = 'E-mail copiado.'; },
+          function () {
+            getSelection().selectAllChildren(email);
+            copied.textContent = 'Não deu para copiar sozinho. O endereço está selecionado: copie por aqui.';
+          });
+      });
+    })();
+  </script>
+</body>
+</html>
